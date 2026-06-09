@@ -1,37 +1,39 @@
-##QUESTION
+## QUESTION
+Question 9: 
 
-Assignment 8: 
-Develop a course enrollment dashboard in reactjs:
+Design a banking system in Java with:
 
-You are building a React component that displays enrolled students.
+A base class Account containing private fields: accountNumber, ownerName, balance
+Provide getters/setters and at least two constructors (use constructor chaining)
+Implement deposit() and withdraw() with proper validation
+Add a display() method
 
-Each student:
-{
-  id: number,
-  name: string,
-  enrolledCourses: Set<string>,
-  gpa: number
-}
+Extend it with:
 
-You must: 
+SavingsAccount (add interestRate, override display() and show interest)
+CurrentAccount (add overdraftLimit, restrict withdrawals accordingly)
 
-1. Maintain students in state.
+Your implementation should clearly show:
 
-2. Implement the following features:
-a. Add new student
-b. Remove student by ID
-c. Display students sorted by GPA (descending)
-d. Display all unique courses across students
-e. Filter students enrolled in a specific course
+Proper encapsulation (no direct field access)
+Use of constructor overloading and chaining (this(...))
+Inheritance and method overriding (use @Override and super)
+Polymorphism by storing objects in an Account reference list and calling display()
+Basic validation/debugging (e.g., assert or exception for invalid operations)
 
-3. Use the followings
-a. Use useState
-b. Use Map internally for id to student mapping
-c. Use Set for course uniqueness
-d. Use map, filter, and reduce
-e. Do not mutate state directly
-f. Use spread operator for updates
-g. Convert Set to array before rendering
 
-4. Compute time complexity of filtering students by course
 
+
+
+
+
+Output 
+Account Number: 101 
+Owner Name: Alice 
+Balance: 6000.0 
+Interest Rate: 5.0% 
+Interest Earned: 300.0 
+Account Number: 102 
+Owner Name: Bob 
+Balance: -500.0 
+Overdraft Limit: 1000.0
