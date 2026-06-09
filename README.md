@@ -1,23 +1,11 @@
 ## QUESTION
-
-Assignment 14: Create a scenario where objects are "dead" but still have a reference count higher than zero, then force the Garbage Collector to clean them up. Do in python only. 
-
-Implementation Steps:
-
-Create a Node class with a name and a link attribute.
-
-Create a Cycle: Instantiate Node A and Node B.
-
-Set A.link = B and B.link = A.
-
-Check References: Use sys.getrefcount() to show that both objects have multiple references.
-
-The "Deletion": Use del A and del B.
-
-The Investigation: Use the gc module to show that these objects still exist in memory because of the cycle, even though you can no longer access them from your code.
-
-The Cleanup: Call gc.collect() and print the number of "unreachable" objects collected.
+Assignment 15: Write a multithreaded C program using POSIX threads (pthread) where multiple threads increment a shared global counter variable many times. First implement the program without any synchronization and observe the incorrect output caused by a race condition. Then modify the program using a mutex (pthread_mutex_t) to protect the critical section and produce the correct final counter value. Your program must demonstrate thread creation using pthread_create(), synchronization using pthread_mutex_lock() and pthread_mutex_unlock(), and thread completion using pthread_join(). Also explain briefly why the race condition occurs and how the mutex solves the problem.
 
 
-
-
+Ans- A race condition occurs when multiple threads access and modify the shared counter variable 
+simultaneously without synchronization. The statement counter++ is not executed as a single 
+operation; it involves reading, incrementing, and writing the value back. When several threads 
+perform these steps at the same time, some updates may be lost, resulting in an incorrect final 
+counter value. A mutex solves this problem by allowing only one thread to access the critical 
+section at a time using pthread_mutex_lock() and pthread_mutex_unlock(). This ensures safe 
+access to the shared variable and produces the correct final counter value.
