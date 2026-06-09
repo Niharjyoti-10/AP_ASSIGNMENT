@@ -1,39 +1,38 @@
 ## QUESTION
-Question 9: 
 
-Design a banking system in Java with:
+Question 10: 
 
-A base class Account containing private fields: accountNumber, ownerName, balance
-Provide getters/setters and at least two constructors (use constructor chaining)
-Implement deposit() and withdraw() with proper validation
-Add a display() method
+Design a student system in Python with:
+
+Address class (street, city, zipCode)
+Student class with name, age, Address, and course list
+Store age as a protected attribute and control it using @property
+Methods: add_course() and display()
 
 Extend it with:
 
-SavingsAccount (add interestRate, override display() and show interest)
-CurrentAccount (add overdraftLimit, restrict withdrawals accordingly)
+ScholarshipStudent (add scholarshipAmount and override display())
 
 Your implementation should clearly show:
 
-Proper encapsulation (no direct field access)
-Use of constructor overloading and chaining (this(...))
-Inheritance and method overriding (use @Override and super)
-Polymorphism by storing objects in an Account reference list and calling display()
-Basic validation/debugging (e.g., assert or exception for invalid operations)
+Composition (Student HAS-A Address)
+Proper data validation using @property (age must be valid)
+Inheritance and overriding (use super() in display)
+Understanding of mutable behavior (course list updates persist)
 
 
 
 
 
 
-
-Output 
-Account Number: 101 
-Owner Name: Alice 
-Balance: 6000.0 
-Interest Rate: 5.0% 
-Interest Earned: 300.0 
-Account Number: 102 
-Owner Name: Bob 
-Balance: -500.0 
-Overdraft Limit: 1000.0
+Output ---- Student ---- 
+Name: Rahul 
+Age: 20 
+Address: MG Road, Guwahati - 781001 
+Courses: Math, Physics 
+ ---- Scholarship Student ---- 
+Name: Anita 
+Age: 22 
+Address: MG Road, Guwahati - 781001 
+Courses: Biology 
+Scholarship Amount: ₹50000
