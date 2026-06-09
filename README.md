@@ -1,11 +1,19 @@
 ## QUESTION
-Assignment 15: Write a multithreaded C program using POSIX threads (pthread) where multiple threads increment a shared global counter variable many times. First implement the program without any synchronization and observe the incorrect output caused by a race condition. Then modify the program using a mutex (pthread_mutex_t) to protect the critical section and produce the correct final counter value. Your program must demonstrate thread creation using pthread_create(), synchronization using pthread_mutex_lock() and pthread_mutex_unlock(), and thread completion using pthread_join(). Also explain briefly why the race condition occurs and how the mutex solves the problem.
+Assignment 17: 
+Build a user onboarding validation module for a platform. Your objective is to create a core validation class that processes incoming application data—specifically a user's email address and age—and enforces strict business constraints before allowing a registration to complete.
+
+The system must ensure that the email string is neither null nor empty, and that it conforms to a standard email format matching the regular expression patterns outlined in the slides (containing a valid identifier, an @ symbol, and a domain name). Additionally, the system must enforce a strict age restriction where applicants must be at least 18 years old to create an account.
+
+Implementation Rules
+If choosing Java: You must implement a checked exception named InvalidEmailException and an unchecked (RuntimeException) exception named UnderageException. Create a RegistrationService class containing a method public boolean registerUser(String email, int age) throws InvalidEmailException. You must include an internal assert statement to guarantee that the inputs are not processed if the system context is invalid. Finally, write a JUnit 5 test suite named RegistrationServiceTest that uses a @BeforeEach setup method, validates successful registrations, and uses assertThrows to verify that both custom exceptions are thrown under incorrect conditions.
+
+If choosing Python: You must implement a custom exception named InvalidEmailError and another named UnderageError, both inheriting from the appropriate built-in exception classes. Create a RegistrationService class containing a method def register_user(self, email: str, age: int) -> bool. Use an internal assert statement to verify basic state invariants. Finally, write a pytest suite using a shared @pytest.fixture for configuration, validating successful workflows, and utilizing pytest.raises to assert that your custom errors are raised appropriately during invalid inputs.
+
+You must have the followings:
+Custom Exception Design: Correctly establishing checked vs. unchecked hierarchies (Java) or appropriate base class inheritance (Python) with descriptive, dynamic error messages.
+
+Core Service Validation: Implementing the regex parsing, age boundary checks, invariant assertions, and proper exception triggering.
+
+Unit Testing Suite: Writing comprehensive test cases using the correct framework assertions, proper test lifecycle setup (fixtures/before-each), and targeted exception testing.
 
 
-Ans- A race condition occurs when multiple threads access and modify the shared counter variable 
-simultaneously without synchronization. The statement counter++ is not executed as a single 
-operation; it involves reading, incrementing, and writing the value back. When several threads 
-perform these steps at the same time, some updates may be lost, resulting in an incorrect final 
-counter value. A mutex solves this problem by allowing only one thread to access the critical 
-section at a time using pthread_mutex_lock() and pthread_mutex_unlock(). This ensures safe 
-access to the shared variable and produces the correct final counter value.
